@@ -1,0 +1,116 @@
+﻿{% extends "app/layout.html" %}
+
+{% block content %}
+
+<div>
+    <br />
+    {% if acc_type == "customer"%}
+    <h2>Customer Menu</h2>
+    {% elif acc_type == "salesman" %}
+    <h2>Salesman Menu</h2>
+    {% elif acc_type == "officer"%}
+    <h2>Finance Officer Menu</h2>
+    {% else %}
+    <h2>Error Page</h2>
+    {% endif %}
+
+    <br />
+    <table>
+        {% if acc_type == "customer" %}
+        <tr>
+            <td>
+                <form class="margintop" action='PurchaseRequisitionform' method='GET'>
+                    <button type="submit" class="btn btn-info">Create Purchase Requisition</button><br />
+                </form>
+            </td>
+        </tr>
+
+        <tr>
+            <td>
+                <form class="margintop" action='viewPurchaseRequisitionAll' method='GET'>
+                    <button type="submit" class="btn btn-info">View Purchase Requisition</button><br />
+                </form>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <form class="margintop" action='ViewQuotationAll' method='GET'>
+                    <button type="submit" class="btn btn-info">View Quotation</button><br />
+                </form>
+            </td>
+        </tr>
+
+        {% elif acc_type == "salesman" %}
+        <tr>
+            <td>
+                <form class="margintop" action='addquotationform' method='GET'>
+                    <button type="submit" class="btn btn-info">Create Quotation</button><br />
+                </form>
+            </td>
+        </tr>
+
+        <tr>
+            <td>
+                <form class="margintop" action='ViewQuotationAll' method='GET'>
+                    <button type="submit" class="btn btn-info">View Quotation</button><br />
+                </form>
+            </td>
+        </tr>
+        
+        <tr>
+            <td>
+                <form class="margintop" action='viewPurchaseRequisitionAll' method='GET'>
+                    <button type="submit" class="btn btn-info">View Purchase Requisition</button><br />
+                </form>
+            </td>
+        </tr>
+
+        {% elif acc_type == "officer" %}
+        <tr>
+            <td>
+                <form class="margintop" action='ViewQuotationAll' method='GET'>
+                    <button type="submit" class="btn btn-info">View All Quotation</button><br />
+                </form>
+            </td>
+        </tr>
+        <br>
+        <br>
+        <tr>
+            <td>
+                <form class="margintop" action='PurchaseOrderform' method='GET'>
+                    <button type="submit" class="btn btn-info">Submit Purchase Order</button><br />
+                </form>
+            </td>
+        </tr>
+        <br>
+        <br>
+        <tr>
+            <td>
+                <form class="margintop" action='ViewPurchaseOrderAll' method='GET'>
+                    <button type="submit" class="btn btn-info">View All Purchase Order</button><br />
+                </form>
+            </td>
+        </tr>
+        <br>
+        <br>
+        <tr>
+            <td>
+                <form class="margintop" action='generate_report' method='GET'>
+                    <button type="submit" class="btn btn-info">Generate Report</button><br />
+                </form>
+            </td>
+        </tr>
+
+        {% else %}
+
+        <tr>
+            <td>
+                <p>Undefined User.</p>
+            </td>
+        </tr>
+
+        {% endif %}
+    </table>
+</div>
+
+{% endblock %}

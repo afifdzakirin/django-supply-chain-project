@@ -1,0 +1,113 @@
+{% extends "app/layout.html" %}
+
+{% block content %}
+
+<style>
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    text-align: left;
+  }
+
+  th,
+  td {
+    border: 1px solid black;
+    padding: 8px;
+  }
+
+  th {
+    background-color: #f2f2f2;
+  }
+</style>
+{% if acc_type == "customer" %}
+  <div class="formViewQuotationAll">
+    <br>
+    <hi>
+      <p style="font-size: 2em; text-align: center;"><strong> Purchase Requisition </strong></p>
+    </hi>
+    <br>
+    <form class="ViewQuotationAllsubmission" action="CheckItemQuotation" method="POST">
+
+      {% for detail in all_details %}
+      <div style="text-align: left;">
+        <p><strong>Requisition ID:</strong> {{ detail.requisitionID }}</p>
+        <p><strong>Customer Name:</strong> {{ detail.customerName }}</p>
+      </div>
+      {% endfor %}
+
+      <br>
+      <table>
+        <tr>
+          <th> Item ID </th>
+          <th> Item Name </th>
+          <th> Quantity </th>
+        </tr>
+        {% for obj in all_objects %}
+        <tr>
+          <td>{{ obj.itemID }}</td>
+          <td>{{ obj.itemName }}</td>
+          <td>{{ obj.itemQuantity }}</td>
+        </tr>
+        {% endfor %}
+      </table>
+
+      <br>
+
+      <div class="margintop">
+        <p>Enter the Item ID and it's new Quantity </p>
+        <p><input type="text" name='itemID' placeholder='Item ID' class="form-control" /></p>
+        <p><input type="hidden" name='requisitionID' placeholder='Requisition ID' class="form-control" /></p>
+        <p><input type="hidden" name='itemName' placeholder='item Name' class="form-control" /></p>
+        <p><input type="text" name='itemQuantity' placeholder='Item Quantity' class="form-control" /></p>
+        <a class="btn btn-danger" href="edititemconfirmation">Edit Item</a>
+      </div>
+      <br>
+
+      <div class="margintop" style="text-align: center;">
+        <a class="btn btn-danger" href="/menu">Main Menu</a>
+      </div>
+
+    </form>
+  </div>
+{% else %}
+<div class="formViewQuotationAll">
+  <br>
+  <hi>
+    <p style="font-size: 2em; text-align: center;"><strong> Purchase Requisition </strong></p>
+  </hi>
+  <br>
+  <form class="ViewQuotationAllsubmission" action="CheckItemQuotation" method="POST">
+
+    {% for detail in all_details %}
+    <div style="text-align: left;">
+      <p><strong>Requisition ID:</strong> {{ detail.requisitionID }}</p>
+      <p><strong>Customer Name:</strong> {{ detail.customerName }}</p>
+    </div>
+    {% endfor %}
+
+    <br>
+    <table>
+      <tr>
+        <th> Item ID </th>
+        <th> Item Name </th>
+        <th> Quantity </th>
+      </tr>
+      {% for obj in all_objects %}
+      <tr>
+        <td>{{ obj.itemID }}</td>
+        <td>{{ obj.itemName }}</td>
+        <td>{{ obj.itemQuantity }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+
+    <br>
+
+    <div class="margintop" style="text-align: center;">
+      <a class="btn btn-danger" href="/menu">Main Menu</a>
+    </div>
+
+  </form>
+</div>
+{% endif %}
+{% endblock %}

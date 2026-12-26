@@ -1,0 +1,31 @@
+    {% extends "app/layout.html" %}
+
+    {% block content %}
+
+    <div class="formPurchaseRequisition">
+        <br>
+        <hi>
+            <p><strong>Add Item</strong></p>
+        </hi>
+
+        <form class="PurchaseRequisitionsubmission" action="PurchaseRequisitionSave" method="POST">
+            {% csrf_token %}
+
+            <div class="row margintop">
+                <p>Requisition ID: {{ requisitionID }}</p>
+                <p><input type="hidden" name="requisitionID" value="{{ requisitionID }}" class="form-control"></p>
+                <p><input type="text" name='itemID' placeholder='Item id' class="form-control" /></p>
+                <p><input type="text" name="itemName" placeholder='Item name' class="form-control"></p>
+                <p><input type="text" name='itemQuantity' placeholder='Quantity' class="form-control" /></p>
+            </div>
+
+            <div class="margintop">
+                <button type="submit" class="btn btn-success btn-square buttonsize">Save</button>
+                <a class="btn btn-danger btn-square buttonsize" href="/menu">Done</a>
+            </div>
+
+        </form>
+
+    </div>
+
+    {% endblock %}

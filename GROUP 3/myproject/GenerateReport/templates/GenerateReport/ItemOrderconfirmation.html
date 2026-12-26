@@ -1,0 +1,58 @@
+{% extends "app/layout.html" %}
+
+{% block content %}
+
+<h1>Purchase Order Report</h1>
+{% for detail in all_details %}
+<div style="text-align: left;">
+  <p><strong>Company Name: Perabot Sdn. Bhd</strong></p>
+  <p><strong>Customer Name: </strong> {{detail.CustomerName}}</p>
+  <p><strong>Salesman Name: </strong> {{detail.salesman_name}}</p>
+  <p><strong>Date: </strong> {{report_date}}</p>
+</div>
+{% endfor %}
+
+  <table>
+    <tr>
+      <th>Item ID</th>
+      <th>Item Name</th>
+      <th>Quantity</th>
+      <th>Price</th>
+    </tr>
+
+    {% for obj in all_objects %}
+    <tr>
+      <td>{{ obj.itemID }}</td>
+      <th> {{ obj.orderID }} </th>
+      <th> {{ obj.itemName}} </th>
+      <th> {{ obj.itemQuantity }} </th>
+      <th> {{ obj.itemPrice }} </th>
+    </tr>
+    {% endfor %}
+    
+  </table>
+  <script>
+    // calculate total cost
+    var total = 0;
+    var table = document.getElementsByTagName("table")[0];
+    var rows = table.getElementsByTagName("tr");
+    for (var i = 1; i < rows.length; i++) {
+      var cells = rows[i].getElementsByTagName("td");
+      var quantity = parseInt(cells[3].innerHTML);
+      var price = parseFloat(cells[4].innerHTML.substring(1));
+      total += quantity * price;
+    }
+    total = "obj.itemPrice"
+    
+    document.getElementById("total").innerHTML = total.toFixed(2);
+  </script>
+  <p>Total: RM<span id="total"></span></p>
+  <br>
+  <p><strong>Checked By: </strong> {{user}}</p>
+  
+
+  <div class="margintop">
+    <a class="btn btn-danger btn-square buttonsize" href="/menu">Main Menu</a>
+  </div>
+
+{% endblock %}

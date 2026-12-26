@@ -1,0 +1,55 @@
+{% extends "app/layout.html" %}
+
+{% block content %}
+
+<style>
+  table {
+    border-collapse: collapse;
+  }
+
+  th,
+  td {
+    border: 1px solid black;
+  }
+</style>
+
+<div class="formViewPurchaseRequisitionAll">
+  <br>
+  <hi>
+    <p><strong> All Purchase Requisition </strong></p>
+  </hi>
+
+  <form class="ViewPurchaseRequisitionAllsubmission" action="CheckPRitem" method="POST">
+    {% csrf_token %}
+
+    <table>
+      <tr>
+        <th> Requisition Id </th>
+        <th> Customer </th>
+      </tr>
+      {% for obj in all_objects %}
+      <tr>
+        <td>{{ obj.requisitionID }}</td>
+        <td>{{ obj.customerName }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+
+    <br>
+    <br>
+
+    <div class="row margintop">
+      <p>Check Purchase Requisition </p>
+      <p><input type="text" name='requisitionID' placeholder='Requisition id' class="form-control" /></p>
+    </div>
+    
+    <div class="margintop">
+      <button type="submit" class="btn btn-success btn-square buttonsize">Check</button>
+      <a class="btn btn-danger btn-square buttonsize" href="/menu">Cancel</a>
+    </div>
+
+  </form>
+
+</div>
+
+{% endblock %}

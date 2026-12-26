@@ -1,0 +1,59 @@
+{% extends "app/layout.html" %}
+
+{% block content %}
+
+<style>
+  table {
+    border-collapse: collapse;
+  }
+
+  th,
+  td {
+    border: 1px solid black;
+  }
+</style>
+
+<div class="formViewPurchaseOrderAll">
+  <br>
+  <hi>
+    <p><strong> All Quotation </strong></p>
+  </hi>
+
+  <form class="ViewPurchaseOrderAllsubmission" action="CheckItemQuotation" method="POST">
+    {% csrf_token %}
+
+    <table>
+      <tr>
+        <th> Quotation ID </th>
+        <th> Quotation Date </th>
+        <th> Requisition ID </th>
+        <th> Customer Name </th>
+      </tr>
+      {% for obj in all_objects %}
+      <tr>
+        <td>{{ obj.quotationID }}</td>
+        <td>{{ obj.quotationDate }}</td>
+        <td>{{ obj.requisitionID }}</td>
+        <td>{{ obj.CustomerName}}</td>
+      </tr>
+      {% endfor %}
+    </table>
+
+    <br>
+    <br>
+
+    <div class="row margintop">
+      <p>Check Quotation </p>
+      <p><input type="text" name='quotationID' placeholder='Quotation ID' class="form-control" /></p>
+    </div>
+    
+    <div class="margintop">
+      <button type="submit" class="btn btn-success btn-square buttonsize">Check</button>
+      <a class="btn btn-danger btn-square buttonsize" href="/menu">Cancel</a>
+    </div>
+
+  </form>
+
+</div>
+
+{% endblock %}

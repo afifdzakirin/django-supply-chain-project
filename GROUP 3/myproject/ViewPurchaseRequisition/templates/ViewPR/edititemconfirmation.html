@@ -1,0 +1,21 @@
+{% extends "app/layout.html" %}
+
+{% block content %}
+<div class="formchangeitem" >
+    <br>
+    <hi><p><strong>Item Edited!</strong></p></hi>  
+
+    <p>Item ID : {{ itemID }}</p>
+    <p>Item Name: {{ itemName }}</p>
+    <p>Item Quantity: {{ itemQuantity }}</p>
+
+    <form class="verifyDOsubmission margintop" action="additemdetails" method="POST">
+        <div class="margintop">
+            <a class="btn btn-danger btn-square buttonsize" href="viewPurchaseRequsitionAll">Back</a>
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

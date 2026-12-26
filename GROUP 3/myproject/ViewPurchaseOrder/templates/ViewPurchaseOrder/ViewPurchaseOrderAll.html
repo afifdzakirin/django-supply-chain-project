@@ -1,0 +1,61 @@
+{% extends "app/layout.html" %}
+
+{% block content %}
+
+<style>
+  table {
+    border-collapse: collapse;
+  }
+
+  th,
+  td {
+    border: 1px solid black;
+  }
+</style>
+
+<div class="formViewPurchaseOrderAll">
+  <br>
+  <hi>
+    <p><strong> All Purchase Order </strong></p>
+  </hi>
+
+  <form class="ViewPurchaseOrderAllsubmission" action="CheckItemOrder" method="POST">
+    {% csrf_token %}
+
+    <table>
+      <tr>
+        <th> Order Id </th>
+        <th> Finance Officer </th>
+        <th> Salesman </th>
+        <th> Customer </th>
+        <th> Order Status </th>
+      </tr>
+      {% for obj in all_objects %}
+      <tr>
+        <td>{{ obj.orderID }}</td>
+        <td>{{ obj.officer_name }}</td>
+        <td>{{ obj.salesman_name }}</td>
+        <td>{{ obj.CustomerName }}</td>
+        <td>{{ obj.order_status }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+
+    <br>
+    <br>
+
+    <div class="row margintop">
+      <p>Check Purchase Order </p>
+      <p><input type="text" name='orderID' placeholder='Order id' class="form-control" /></p>
+    </div>
+    
+    <div class="margintop">
+      <button type="submit" class="btn btn-success btn-square buttonsize">Check</button>
+      <a class="btn btn-danger btn-square buttonsize" href="/menu">Cancel</a>
+    </div>
+
+  </form>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,63 @@
+{% extends "app/layout.html" %}
+
+{% block content %}
+
+<style>
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    text-align: left;
+  }
+
+  th,
+  td {
+    border: 1px solid black;
+    padding: 8px;
+  }
+
+  th {
+    background-color: #f2f2f2;
+  }
+</style>
+
+
+<div class="formPurchaseOrder">
+  <br>
+  <hi>
+    <p><strong> Quotation System Report </strong></p>
+  </hi>
+
+  <form class="ReportPurchaseOrderAllsubmission" action="generate_report_2" method="POST">
+    {% csrf_token %}
+
+    <table>
+      <tr>
+        <th> Order Id </th>
+        <th> Order Status </th>
+      </tr>
+      {% for obj in all_objects %}
+      <tr>
+        <td>{{ obj.orderID }}</td>
+        <td>{{ obj.order_status }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+
+    <br>
+    <br>
+
+    <div class="row margintop">
+      <p>Generate Purchase Order </p>
+      <p><input type="text" name='orderID' placeholder='Order id' class="form-control" /></p>
+    </div>
+    
+    <div class="margintop">
+      <button type="submit" class="btn btn-success btn-square buttonsize">Generate Report</button>
+      <a class="btn btn-danger btn-square buttonsize" href="/menu">Main Menu</a>
+    </div>
+
+  </form>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "app/layout.html" %}
+
+{% block content %}
+
+<div class="formPurchaseOrder">
+  <br>
+  <hi>
+    <p><strong>Submit Purchase Order Form</strong></p>
+  </hi>
+
+  <form class="PurchaseOrdersubmission" action="PurchaseOrderconfirmation" method="POST">
+    {% csrf_token %}
+
+    <div class="row margintop">
+      <p><input type="text" name='orderID' placeholder='Order Id' class="form-control" /></p>
+      <p><input type="text" name="salesman_name" placeholder='Salesman Name' class="form-control"></p>
+      <p><input type="text" name="CustomerName" placeholder='Customer Name' class="form-control"></p>
+      <p><input type="text" name="order_status" placeholder=' Approve / Not Approve ' class="form-control"></p>
+    </div>
+
+    <div class="margintop">
+      <button type="submit" class="btn btn-success btn-square buttonsize">Next</button>
+      <a class="btn btn-danger btn-square buttonsize" href="/menu">Cancel</a>
+    </div>
+
+  </form>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,67 @@
+{% extends "app/layout.html" %}
+
+{% block content %}
+
+<style>
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    text-align: left;
+  }
+
+  th,
+  td {
+    border: 1px solid black;
+    padding: 8px;
+  }
+
+  th {
+    background-color: #f2f2f2;
+  }
+</style>
+<div class="formViewQuotationAll">
+  <br>
+  <hi>
+    <p style="font-size: 2em; text-align: center;"><strong> Quotation </strong></p>
+  </hi>
+  <br>
+  <form class="ViewQuotationAllsubmission" action="CheckItemQuotation" method="POST">
+
+    {% for detail in all_details %}
+    <div style="text-align: left;">
+      <p><strong>Quotation ID:</strong> {{ detail.quotationID }}</p>
+      <p><strong>Quotation Date:</strong> {{ detail.quotationDate }}</p>
+      <p><strong>Requisition ID:</strong> {{ detail.requisitionID }}</p>
+      <p><strong>Customer Name:</strong> {{ detail.CustomerName }}</p>
+    </div>
+    {% endfor %}
+
+    <br>
+    <table>
+      <tr>
+        <th> Item Id </th>
+        <th> Item Name </th>
+        <th> Quantity </th>
+        <th> Item Price Per Unit (RM) </th>
+        <th> Total Price (RM) </th>
+      </tr>
+      {% for obj in all_objects %}
+      <tr>
+        <td>{{ obj.itemID }}</td>
+        <td>{{ obj.itemName }}</td>
+        <td>{{ obj.itemQuantity }}</td>
+        <td>{{ obj.itemPrice }}</td>
+        <td>{{ obj.totalPrice }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+
+    <br>
+
+    <div class="margintop" style="text-align: center;">
+      <a class="btn btn-danger" href="/menu">Main Menu</a>
+    </div>
+
+  </form>
+</div>
+{% endblock %}
